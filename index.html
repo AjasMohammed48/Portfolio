@@ -606,18 +606,6 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
 
-    /* ── SCROLL REVEAL ── */
-    .reveal {
-      opacity: 0; transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-left {
-      opacity: 0; transform: translateX(-32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal-left.visible { opacity: 1; transform: translateX(0); }
-
     /* ── MOBILE ── */
     @media (max-width: 900px) {
       nav { padding: 1rem 1.5rem; }
@@ -643,6 +631,67 @@
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: rgba(200,82,42,0.3); border-radius: 3px; }
+
+    /* ══ PREMIUM POLISH ══ */
+    html.lenis, html.lenis body { height: auto; }
+    html.lenis { scroll-behavior: auto; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    nav.scrolled { box-shadow: 0 10px 40px rgba(26,23,20,0.07); }
+
+    .stat-box, .skill-row, .proj-card, .exp-card, .edu-card, .cert-card {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 12px rgba(26,23,20,0.035);
+    }
+    .btn-primary, .contact-btn.primary { position: relative; overflow: hidden; }
+    .btn-primary::after, .contact-btn.primary::after {
+      content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg); transition: left 0.6s ease;
+    }
+    .btn-primary:hover::after, .contact-btn.primary:hover::after { left: 130%; }
+
+    /* ══ SCROLL ANIMATIONS (classes are added by JS, removed after playing) ══ */
+    .fx { opacity: 0; }
+    .fx.fx-in {
+      opacity: 1;
+      animation: var(--fx) var(--dur, 0.9s) cubic-bezier(.16,1,.3,1) var(--delay, 0s) backwards;
+    }
+
+    @keyframes fxUp      { from { opacity: 0; transform: translateY(50px); } }
+    @keyframes fxTitle   { from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); }
+                           to   { clip-path: inset(-20% -5% -20% -5%); } }
+    @keyframes fxZoom    { from { opacity: 0; transform: translateY(40px) scale(0.82); } }
+    @keyframes fxLeft    { from { opacity: 0; transform: translateX(-70px) rotate(-1.5deg); } }
+    @keyframes fxRight   { from { opacity: 0; transform: translateX(70px) rotate(1.5deg); } }
+    @keyframes fxWipe    { from { opacity: 0; clip-path: inset(0 100% 0 0 round 20px); }
+                           to   { clip-path: inset(0 0 0 0 round 20px); } }
+    @keyframes fxTilt    { from { opacity: 0; transform: perspective(1000px) translateY(70px) rotateX(16deg) scale(0.95); } }
+    @keyframes fxSlide   { from { opacity: 0; transform: translateX(-60px); filter: blur(8px); } }
+    @keyframes fxDrift   { from { opacity: 0; transform: translateX(90px); } }
+    @keyframes fxFlip    { from { opacity: 0; transform: perspective(800px) rotateX(-75deg); } }
+    @keyframes fxExpand  { from { opacity: 0; transform: translateY(80px) scale(0.9); } }
+    @keyframes fxPop     { from { opacity: 0; transform: translateY(10px) scale(0.7); } }
+    @keyframes fxLine    { from { width: 0; } }
+    @keyframes fxGrow    { from { transform: scaleY(0); } }
+
+    /* children that cascade inside their parent */
+    .section-header.fx-in .section-tag::before { animation: fxLine 0.8s 0.2s ease backwards; }
+    .section-header.fx-in .section-title { animation: fxTitle 1s 0.15s cubic-bezier(.16,1,.3,1) backwards; }
+    .skill-row.fx-in .tag, .proj-card.fx-in .proj-tags .tag {
+      animation: fxPop 0.5s cubic-bezier(.34,1.56,.64,1) calc(var(--delay, 0s) + 0.3s + var(--i) * 0.05s) backwards;
+    }
+    .exp-card { position: relative; overflow: hidden; }
+    .exp-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(var(--accent), var(--gold)); transform-origin: top;
+    }
+    .exp-card.fx-in::before { animation: fxGrow 1.6s 0.3s cubic-bezier(.16,1,.3,1) backwards; }
+    .exp-card.fx-in .exp-bullets li { animation: fxUp 0.7s cubic-bezier(.16,1,.3,1) calc(0.35s + var(--i) * 0.1s) backwards; }
   </style>
 </head>
 <body>
@@ -1052,6 +1101,7 @@
   <p>Crafted with care by <a href="https://github.com/AjasMohammed48">Ajas Mohammed</a> · 2026 · Hosted on Vercel</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
 <script>
   // Custom cursor
   const cursor = document.getElementById('cursor');
@@ -1088,18 +1138,90 @@
     nav.classList.toggle('scrolled', window.scrollY > 60);
   });
 
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal, .reveal-left');
-  const revealObs = new IntersectionObserver(entries => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), 60);
-        revealObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  // Smooth inertial scrolling (falls back to native scrolling if the library doesn't load)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.Lenis && !reduceMotion) {
+    new Lenis({ autoRaf: true, lerp: 0.09, anchors: { offset: -60 } });
+  }
 
-  revealEls.forEach(el => revealObs.observe(el));
+  // Scroll animations: a different effect for each section
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const queue = new Map();   // element -> extra time its children need (ms)
+
+    const setup = (selector, effect, { stagger = 0, dur = 0.9, extra = 0 } = {}) => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        const name = Array.isArray(effect) ? effect[i % effect.length] : effect;
+        el.style.setProperty('--fx', name);
+        el.style.setProperty('--dur', dur + 's');
+        el.dataset.stagger = stagger;
+        el.classList.add('fx');
+        queue.set(el, extra);
+      });
+    };
+
+    document.querySelectorAll('.skill-row, .proj-card').forEach(card =>
+      card.querySelectorAll('.tag').forEach((t, i) => t.style.setProperty('--i', i)));
+    document.querySelectorAll('.exp-card').forEach(card =>
+      card.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)));
+
+    setup('.section-header', 'fxUp');
+    setup('#about .stat-box', 'fxZoom', { stagger: 0.12 });
+    setup('#skills .skill-row', ['fxLeft', 'fxRight'], { stagger: 0.1, extra: 900 });
+    setup('#projects .patent-banner', 'fxWipe', { dur: 1.3 });
+    setup('#projects .proj-card', 'fxTilt', { stagger: 0.15, dur: 1.1, extra: 700 });
+    setup('#experience .exp-card', 'fxSlide', { dur: 1, extra: 1400 });
+    setup('#education .edu-card', 'fxDrift', { stagger: 0.14 });
+    setup('#education > .section-tag', 'fxUp');
+    setup('#education .cert-card', 'fxFlip', { stagger: 0.1 });
+    setup('#contact', 'fxExpand', { dur: 1.2 });
+    setup('#contact > .section-tag, #contact > h2, #contact > p, #contact > .contact-links', 'fxUp', { stagger: 0.14 });
+
+    // Count the numbers up (stats and scores)
+    const countUp = el => {
+      const match = el.textContent.trim().match(/^([\d.]+)(.*)$/);
+      if (!match) return;
+      const [, num, suffix] = match;
+      const target = parseFloat(num);
+      const decimals = (num.split('.')[1] || '').length;
+      const start = performance.now();
+      const tick = now => {
+        const t = Math.min(Math.max((now - start) / 1600, 0), 1);
+        el.textContent = (target * (1 - Math.pow(1 - t, 3))).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      let order = 0;   // stagger only the items that appear together
+      entries.filter(e => e.isIntersecting).forEach(({ target: el }) => {
+        const delay = order++ * Number(el.dataset.stagger);
+        el.style.setProperty('--delay', delay + 's');
+        el.classList.add('fx-in');
+        el.querySelectorAll('.stat-num, .edu-score').forEach(countUp);
+        observer.unobserve(el);
+
+        // Clean up so the hover effects work normally afterwards
+        const total = (delay + parseFloat(el.style.getPropertyValue('--dur'))) * 1000 + queue.get(el);
+        setTimeout(() => el.classList.remove('fx', 'fx-in'), total + 200);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+    queue.forEach((_, el) => observer.observe(el));
+
+    // Hero parallax on desktop
+    const heroLeft = document.querySelector('.hero-left');
+    const heroRight = document.querySelector('.hero-right');
+    const parallax = () => {
+      const y = window.innerWidth > 900 ? Math.min(window.scrollY, window.innerHeight) : 0;
+      heroLeft.style.transform = `translateY(${y * 0.18}px)`;
+      heroLeft.style.opacity = 1 - (y / window.innerHeight) * 0.9;
+      heroRight.style.transform = `translateY(${y * 0.08}px)`;
+    };
+    window.addEventListener('scroll', parallax, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
 
   // Generate particles
   const particlesContainer = document.getElementById('particles');
@@ -1115,13 +1237,6 @@
     `;
     particlesContainer.appendChild(p);
   }
-
-  // Fallback: if nothing revealed after 1s, show everything
-  setTimeout(() => {
-    document.querySelectorAll('.reveal, .reveal-left').forEach(el => {
-      el.classList.add('visible');
-    });
-  }, 1000);
 </script>
 </body>
 </html>
